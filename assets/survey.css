@@ -226,6 +226,8 @@
 .survey-help a, .ty-text a { color: inherit; }
 .survey-complete { background: #fff; }
 .ty-wrap .ty-btn { margin: 0 4px 12px; }
+.ty-btn-tp { background: #00b67a; }
+.credit-code-box { margin: 14px auto; padding: 14px 18px; max-width: 360px; border: 2px dashed #111; border-radius: 10px; background: #fafafa; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 20px; font-weight: 700; letter-spacing: 0.06em; color: #111; }
 .reward-details { margin: 18px 0; }
 .reward-details p { margin: 0 0 8px; }
 .star-btn:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid #555; outline-offset: 3px; }

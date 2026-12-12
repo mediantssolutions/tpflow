@@ -18,10 +18,17 @@ export function createSurveyView(document, { onRetry = () => {}, onSubmit = () =
     const section = byId(prefix + 'Reward');
     section.hidden = !reward;
     if (!reward) return;
-    byId(prefix + 'RewardStatus').textContent = 'Reward status: ' + REWARD_LABELS[reward.status] + '.';
+    byId(prefix + 'RewardStatus').textContent = reward.credit_code
+      ? 'Your store credit is ready!'
+      : 'Reward status: ' + REWARD_LABELS[reward.status] + '.';
     const description = byId(prefix + 'RewardDescription');
     description.textContent = reward.description || '';
     description.hidden = !reward.description;
+    const codeBox = byId(prefix + 'CreditCode');
+    if (codeBox) {
+      codeBox.textContent = reward.credit_code || '';
+      codeBox.hidden = !reward.credit_code;
+    }
   }
   function updateStore(store) {
     byId('storeName').textContent = store.name;

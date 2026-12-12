@@ -50,7 +50,8 @@ export function validatedAnswers(raw = {}) {
 
 function rewardFrom(value) {
   if (!value || !REWARD_STATUSES.has(value.status) || !(value.description === null || typeof value.description === 'string')) throw new SurveyApiError();
-  return { status: value.status, description: value.description };
+  const credit_code = typeof value.credit_code === 'string' && value.credit_code.trim() ? value.credit_code.trim() : null;
+  return { status: value.status, description: value.description, credit_code };
 }
 function reviewUrlFrom(value, expected) {
   let url;
